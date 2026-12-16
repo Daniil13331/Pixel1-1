@@ -11,7 +11,7 @@ if errorlevel 1 (
 )
 cd /d "%~dp0"
 if not exist dist mkdir dist
-copy /Y "E:\pixel11-build6\release\pixel11.exe" "%~dp0dist\Pixel11-1.0.0-windows.exe" >nul
+copy /Y "E:\pixel11-build6\release\pixel11.exe" "%~dp0dist\Pixel_windows.exe" >nul
 echo.
-echo Done: dist\Pixel11-1.0.0-windows.exe
+echo Done: dist\Pixel_windows.exe
 pause

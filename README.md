@@ -6,7 +6,7 @@ A local tool: drop a screenshot, detect the pixel grid, rebuild the sprite, save
 
 **Author:** Daniil13331
 
-[Download for Windows](dist/Pixel11-1.0.0-windows.exe) · `Pixel11-1.0.0-windows.exe` · about 4.4 MB
+**Version 1.0.0** · [Download for Windows](dist/Pixel_windows.exe) · `Pixel_windows.exe` · about 4.4 MB
 
 ![Pixel 1:1](screenshots/window.png)
 
@@ -28,7 +28,7 @@ Windows 10 or 11. Needs [WebView2](https://developer.microsoft.com/microsoft-edg
 
 | | |
 |---|---|
-| Windows app | `App.bat` or `dist/Pixel11-1.0.0-windows.exe` |
+| Windows app | `App.bat` or `dist/Pixel_windows.exe` |
 | Browser | `Browser.bat` or open `index.html` (no server) |
 | Rebuild the exe | `Build.bat` |
 
@@ -42,7 +42,7 @@ Pixel/
   detect.js                     grid detection + reconstruct
   i18n.js                       translations
   demo.png                      demo sprite
-  dist/Pixel11-1.0.0-windows.exe
+  dist/Pixel_windows.exe
   desktop/                      Tauri + Rust window
   screenshots/
   App.bat / Browser.bat / Build.bat
