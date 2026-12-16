@@ -6,7 +6,7 @@ A local tool: drop a screenshot, detect the pixel grid, rebuild the sprite, save
 
 **Author:** Daniil13331
 
-**Version 1.0.0** · [Download for Windows](dist/Pixel_windows.exe) · `Pixel_windows.exe` · about 4.4 MB
+**Version 1.0.0** · [Download for Windows](https://github.com/Daniil13331/Pixel1-1/raw/main/dist/Pixel_windows.exe) · `Pixel_windows.exe` · about 4.4 MB
 
 ![Pixel 1:1](screenshots/window.png)
 
@@ -19,7 +19,7 @@ Windows 10 or 11. Needs [WebView2](https://developer.microsoft.com/microsoft-edg
 - Manual grid: cell size, offset, square pixels, round cell
 - Crop empty / flat background (eyedropper)
 - Palette: swatches, eyedropper, copy hex, download `.gpl`
-- History: Ctrl+Z / Ctrl+Y, also works on a Russian keyboard
+- History: Ctrl+Z / Ctrl+Y
 - Folder batch: one 1:1 PNG per image into `pixel-1to1/`
 - Drag and drop a file onto the window
 - Languages: English, Russian, Chinese, Italian, German, Japanese, Portuguese, French, Polish
