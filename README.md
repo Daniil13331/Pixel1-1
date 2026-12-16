@@ -28,24 +28,24 @@ Windows 10 or 11. Needs [WebView2](https://developer.microsoft.com/microsoft-edg
 
 | | |
 |---|---|
-| Windows app | `Приложение.bat` or `dist/Pixel11-1.0.0-windows.exe` |
-| Browser | `Запуск.bat` or open `index.html` (no server) |
-| Rebuild the exe | `Собрать.bat` |
+| Windows app | `App.bat` or `dist/Pixel11-1.0.0-windows.exe` |
+| Browser | `Browser.bat` or open `index.html` (no server) |
+| Rebuild the exe | `Build.bat` |
 
 The browser build is the same UI. Folder write-to-disk is a desktop feature; in the browser you download the PNG.
 
 ## Project layout
 
 ```
-E:\Pixel\
+Pixel/
   index.html, app.css, app.js   UI
   detect.js                     grid detection + reconstruct
   i18n.js                       translations
   demo.png                      demo sprite
-  dist\Pixel11-1.0.0-windows.exe
-  desktop\                      Tauri + Rust window
-  screenshots\
-  Запуск.bat / Приложение.bat / Собрать.bat
+  dist/Pixel11-1.0.0-windows.exe
+  desktop/                      Tauri + Rust window
+  screenshots/
+  App.bat / Browser.bat / Build.bat
 ```
 
 ## Build from source
@@ -58,7 +58,7 @@ npm install
 npm run build
 ```
 
-`Собрать.bat` does that and copies the exe into `dist\`. Cargo output stays in `E:\pixel11-build6` so the project folder stays small.
+`Build.bat` does that and copies the exe into `dist/`. Cargo output stays in `E:\pixel11-build6` so the project folder stays small.
 
 ## Stack
 
