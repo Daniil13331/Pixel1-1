@@ -1,0 +1,6 @@
+{
+  "identifier": "default",
+  "description": "Window for the unchanged pixel tool",
+  "windows": ["main"],
+  "permissions": ["core:default", "allow-folder-io"]
+}

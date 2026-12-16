@@ -1,0 +1,12 @@
+[[permission]]
+identifier = "allow-folder-io"
+description = "Read the chosen folder and write the 1:1 files into it"
+commands.allow = [
+  "pick_folder",
+  "list_images",
+  "read_dropped",
+  "read_file",
+  "write_file",
+  "save_file",
+  "open_folder",
+]

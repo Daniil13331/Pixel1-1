@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Pixel11",
+  "version": "1.0.0",
+  "identifier": "com.daniil13331.pixel11",
+  "build": {
+    "frontendDist": "../frontend",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeDevCommand": "py -3 -m http.server 1420 --directory frontend",
+    "beforeBuildCommand": "py -3 copy_frontend.py"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Pixel 1:1",
+        "width": 1400,
+        "height": 900,
+        "minWidth": 960,
+        "minHeight": 640,
+        "resizable": true,
+        "backgroundColor": "#101214"
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.png",
+      "icons/icon.ico"
+    ]
+  }
+}

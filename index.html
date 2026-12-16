@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pixel 1:1 — restore pixel art to its original grid</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="app.css?v=hist12" />
+  </head>
+  <body>
+    <div class="lang-overlay" id="langOverlay" hidden>
+      <div class="lang-card">
+        <div class="lang-card-title" data-i18n="langTitle">Language</div>
+        <p class="lang-card-hint" data-i18n="langHint">You can change this later next to Demo sprite.</p>
+        <div class="lang-grid" id="langGridFirst"></div>
+      </div>
+    </div>
+
+    <header class="app-header">
+      <div class="logo">
+        <div class="logo-mark" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        Pixel 1:1
+        <span class="logo-author">Daniil13331</span>
+      </div>
+      <div class="tagline" data-i18n="tagline">Undo the upscale and rebuild the sprite at 1:1</div>
+      <div class="header-actions">
+        <div class="lang-wrap">
+          <button class="btn btn-ghost lang-btn" id="langBtn" type="button" aria-haspopup="true">EN</button>
+          <div class="lang-pop" id="langPop" hidden>
+            <div class="lang-grid lang-grid-pop" id="langGridPop"></div>
+          </div>
+        </div>
+        <button class="btn" id="undoBtn" type="button" disabled data-i18n="undo">Undo</button>
+        <button class="btn" id="redoBtn" type="button" disabled data-i18n="redo">Redo</button>
+        <button class="btn btn-ghost" id="demoBtn" type="button" data-i18n="demo">Demo sprite</button>
+        <button class="btn btn-primary" id="dlBtn" type="button" disabled data-i18n="download1">Download 1:1 PNG</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <section class="section">
+          <h2 data-i18n="image">Image</h2>
+          <div class="drop" id="drop">
+            <b data-i18n="dropTitle">Drop a file</b>
+            <span data-i18n-html="dropHint">or click, paste with <span class="k">Ctrl</span> <span class="k">V</span></span>
+          </div>
+          <input class="hidden-file" id="file" type="file" accept="image/*" multiple />
+          <div class="row">
+            <label class="field">
+              <span data-i18n="urlLabel">Image URL</span>
+              <input id="url" type="text" placeholder="https://…" />
+            </label>
+          </div>
+          <div class="row">
+            <button class="btn" id="urlBtn" type="button" data-i18n="urlBtn">Load URL</button>
+          </div>
+          <p class="hint" data-i18n="corsHint">URLs from other sites are often blocked by CORS — then save the file and drop it here.</p>
+        </section>
+
+        <section class="section">
+          <h2 data-i18n="tool">Tool</h2>
+          <div class="tools">
+            <button class="btn active" data-mode="pan" type="button" data-i18n="pan">Pan</button>
+            <button class="btn" data-mode="crop" type="button" data-i18n="crop">Crop</button>
+            <button class="btn" data-mode="measure1" type="button" data-i18n="measure1">One pixel</button>
+            <button class="btn" data-mode="measureN" type="button" data-i18n="measureN">Grid N×M</button>
+            <button class="btn" data-mode="eyedrop" type="button" data-i18n="eyedrop">Eyedropper</button>
+          </div>
+          <div class="row">
+            <label class="field">
+              <span data-i18n="gridN">N across</span>
+              <input id="gridN" type="number" min="1" max="1024" value="8" />
+            </label>
+            <label class="field">
+              <span data-i18n="gridM">M down</span>
+              <input id="gridM" type="number" min="1" max="1024" value="8" />
+            </label>
+          </div>
+          <p class="hint" data-i18n-html="toolHint">
+            <b>One pixel</b> — draw one logical square on the zoomed image. <b>Grid N×M</b> — draw a patch that contains exactly N by M source pixels.
+          </p>
+          <div class="row bg-row">
+            <button class="btn" id="cropBgBtn" type="button" data-i18n="cropBg">Crop empty</button>
+            <span class="bg-swatch" id="bgSwatch" title=""></span>
+            <span class="hint-inline" id="bgLabel" data-i18n="pickBg">Background</span>
+            <span class="hint-inline" id="bgHex"></span>
+          </div>
+          <p class="hint" data-i18n="cropBgHint">Trim transparent edges, or pick a flat background and remove it.</p>
+        </section>
+
+        <section class="section">
+          <h2 data-i18n="grid">Grid</h2>
+          <div class="row">
+            <button class="btn btn-primary" id="autoBtn" type="button" data-i18n="auto">Detect automatically</button>
+          </div>
+          <label class="check"><input id="square" type="checkbox" checked /> <span data-i18n="square">Square pixels</span></label>
+          <label class="check"><input id="showGrid" type="checkbox" checked /> <span data-i18n="showGrid">Show grid</span></label>
+          <label class="field">
+            <span data-i18n="cellW">Cell width, source px</span>
+            <div class="slider-row">
+              <input id="cellWRange" type="range" min="1" max="64" step="0.01" value="8" />
+              <input id="cellW" type="number" min="0.5" max="256" step="0.01" value="8" />
+            </div>
+          </label>
+          <label class="field">
+            <span data-i18n="cellH">Cell height</span>
+            <div class="slider-row">
+              <input id="cellHRange" type="range" min="1" max="64" step="0.01" value="8" />
+              <input id="cellH" type="number" min="0.5" max="256" step="0.01" value="8" />
+            </div>
+          </label>
+          <label class="field">
+            <span data-i18n="offX">Offset X</span>
+            <div class="slider-row">
+              <input id="offXRange" type="range" min="0" max="32" step="0.1" value="0" />
+              <input id="offX" type="number" min="0" step="0.1" value="0" />
+            </div>
+          </label>
+          <label class="field">
+            <span data-i18n="offY">Offset Y</span>
+            <div class="slider-row">
+              <input id="offYRange" type="range" min="0" max="32" step="0.1" value="0" />
+              <input id="offY" type="number" min="0" step="0.1" value="0" />
+            </div>
+          </label>
+          <div class="row">
+            <label class="field">
+              <span data-i18n="outW">Result width</span>
+              <input id="outW" type="number" min="1" max="4096" data-i18n-placeholder="outPlaceholder" placeholder="auto" />
+            </label>
+            <label class="field">
+              <span data-i18n="outH">Result height</span>
+              <input id="outH" type="number" min="1" max="4096" data-i18n-placeholder="outPlaceholder" placeholder="auto" />
+            </label>
+          </div>
+          <div class="row">
+            <button class="btn" id="fitBtn" type="button" data-i18n="fitBtn">Fit cell to size</button>
+          </div>
+          <div class="row">
+            <button class="btn" id="roundCellBtn" type="button" data-i18n="roundBtn">Round cell</button>
+          </div>
+          <p class="hint" data-i18n-html="fitHint">If you know the original is 256×256, type that and press Fit. Arrows move the offset, <span class="k">[</span> <span class="k">]</span> change the cell size.</p>
+        </section>
+
+        <section class="section">
+          <h2 data-i18n="batch">Folder</h2>
+          <p class="hint" data-i18n="batchHint">Pick a folder. Each picture is written once, as 1:1, into pixel-1to1.</p>
+          <div class="row">
+            <button class="btn" id="folderBtn" type="button" data-i18n="folderBtn">Choose folder</button>
+            <button class="btn" id="showFolderBtn" type="button" disabled data-i18n="showFolder">Show folder</button>
+          </div>
+          <div class="folder-path" id="folderPath"></div>
+          <div class="queue" id="queue"></div>
+          <label class="check"><input type="radio" name="gridMode" id="gridAuto" value="auto" checked /> <span data-i18n="gridAuto">Detect the grid on each picture</span></label>
+          <label class="check"><input type="radio" name="gridMode" id="gridManual" value="manual" /> <span data-i18n="gridManual">Use the grid set above</span></label>
+          <div class="row">
+            <button class="btn" id="packQueueBtn" type="button" disabled data-i18n="processFolder">Do the whole folder</button>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 data-i18n="sample">Color sample</h2>
+          <label class="field">
+            <span data-i18n="inset">Inset from cell edge</span>
+            <div class="slider-row">
+              <input id="insetRange" type="range" min="0" max="0.45" step="0.01" value="0.28" />
+              <input id="inset" type="number" min="0" max="0.45" step="0.01" value="0.28" />
+            </div>
+          </label>
+          <p class="hint" data-i18n="insetHint">The inset ignores blur and JPEG on pixel borders.</p>
+        </section>
+      </aside>
+
+      <section class="stage">
+        <div class="stage-bar">
+          <div id="status">No image</div>
+          <div class="view-zoom">
+            <button class="btn" id="zoomOut" type="button" data-i18n-title="zoomOut" title="Zoom out">−</button>
+            <span id="zoomLabel">100%</span>
+            <button class="btn" id="zoomIn" type="button" data-i18n-title="zoomIn" title="Zoom in">+</button>
+            <button class="btn" id="zoomFit" type="button" data-i18n="zoomFit">Fit</button>
+            <button class="btn" id="zoom1" type="button">1:1</button>
+          </div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="source" class="pan"></canvas>
+          <div class="empty" id="empty">
+            <div>
+              <h1 data-i18n="emptyTitle">Bring pixel art back to 1:1</h1>
+              <p data-i18n="emptyText">A 256×256 sprite posted as 1290×1290 becomes a 256×256 grid again.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="result-pane">
+        <div
+          class="pane-resizer"
+          id="resultResizer"
+          role="separator"
+          aria-orientation="vertical"
+          data-i18n-aria="resizeW"
+          data-i18n-title="resizeWTitle"
+          aria-label="Result panel width"
+          title="Drag left or right to resize the panel. Double-click restores the default width."
+        ></div>
+        <div class="result-title">
+          <h2 data-i18n="result">Result</h2>
+          <div class="result-size" id="resultSize">—</div>
+        </div>
+        <div class="zoom-row">
+          <button class="btn" data-zoom="1" type="button">1×</button>
+          <button class="btn active" data-zoom="4" type="button">4×</button>
+          <button class="btn" data-zoom="8" type="button">8×</button>
+          <button class="btn" data-zoom="16" type="button">16×</button>
+        </div>
+        <div class="result-views">
+          <div class="preview-box preview-native" id="preview1">
+            <div class="preview-label" data-i18n="preview1">As-is, 1:1</div>
+            <canvas id="out1"></canvas>
+          </div>
+          <div
+            class="pane-resizer pane-resizer-row"
+            id="previewResizer"
+            role="separator"
+            aria-orientation="horizontal"
+            data-i18n-aria="resizeH"
+            data-i18n-title="resizeHTitle"
+            aria-label="1:1 preview height"
+            title="Drag up or down to change the height. Double-click restores the default height."
+          ></div>
+          <div class="preview-box preview-zoom">
+            <div class="preview-label" data-i18n="previewZ">Enlarged nearest-neighbor preview</div>
+            <canvas id="outZ"></canvas>
+          </div>
+        </div>
+        <div class="stats" id="stats"></div>
+        <div
+          class="pane-resizer pane-resizer-row"
+          id="paletteResizer"
+          role="separator"
+          aria-orientation="horizontal"
+          data-i18n-aria="resizeH"
+          data-i18n-title="resizeHTitle"
+          aria-label="Palette height"
+          title="Drag up or down to change the height. Double-click restores the default height."
+        ></div>
+        <section class="section palette-section" id="paletteBox">
+          <div class="result-title">
+            <h2 data-i18n="palette">Palette</h2>
+            <button class="btn" id="paletteDropBtn" type="button" data-i18n="eyedrop">Eyedropper</button>
+          </div>
+          <div class="palette" id="palette"></div>
+          <div class="row picked-row">
+            <span class="bg-swatch" id="pickedSwatch"></span>
+            <span id="pickedHex"></span>
+            <button class="btn" id="copyColorBtn" type="button" disabled data-i18n="copyColor">Copy</button>
+          </div>
+          <div class="row">
+            <button class="btn" id="paletteBtn" type="button" disabled data-i18n="paletteDl">Download palette</button>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <div class="drop-overlay" id="dropOverlay" hidden>
+      <b data-i18n="dropTitle">Drop a file</b>
+    </div>
+    <div class="toast" id="toast" hidden></div>
+    <script src="i18n.js?v=hist12"></script>
+    <script src="detect.js?v=hist12"></script>
+    <script src="app.js?v=hist12"></script>
+  </body>
+</html>

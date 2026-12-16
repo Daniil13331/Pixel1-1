@@ -1,0 +1,14 @@
+node_modules/
+desktop/frontend/
+desktop/src-tauri/target/
+desktop/src-tauri/gen/
+*.pdb
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Build cache if Cargo is pointed here
+/target/
+
+# Uncomment this line if the exe goes only to GitHub Releases
+# /dist/

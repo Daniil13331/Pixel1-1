@@ -1,0 +1,12 @@
+{
+  "name": "pixel11-desktop",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "app": "py -3 copy_frontend.py && tauri dev",
+    "build": "py -3 copy_frontend.py && tauri build --no-bundle"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}
